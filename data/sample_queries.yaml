@@ -1,0 +1,73 @@
+queries:
+  - question: "What tables are available in the database?"
+    category: "schema"
+    must_contain: ["events", "customers", "ticket_sales"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "List all columns in the ticket_sales table"
+    category: "schema"
+    must_contain: ["ticket_sales", "seat_section", "purchase_date", "channel"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "What PII fields exist in the schema?"
+    category: "governance"
+    must_contain: ["email", "phone", "PII", "zip_code"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "Which foreign keys connect ticket_sales to other tables?"
+    category: "relationships"
+    must_contain: ["customer", "event"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "Which customers have highest lifetime value?"
+    category: "analytics"
+    must_contain: ["lifetime_value", "customer"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "Show me total revenue by event"
+    category: "analytics"
+    must_contain: ["revenue", "event"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "How many season tickets are in renewal status 'expired'?"
+    category: "analytics"
+    must_contain: ["season", "expired"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "What promotions are currently active?"
+    category: "analytics"
+    must_contain: ["promotion"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "Which venues have capacity over 30000?"
+    category: "filtering"
+    must_contain: ["venue", "capacity"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "Compare ticket prices between web and box office channels"
+    category: "analytics"
+    must_contain: ["channel", "price"]
+    must_not_contain: []
+    generate_sql: false
+
+  - question: "Write a SQL query to find the top 10 customers by lifetime spend"
+    category: "sql"
+    must_contain: ["SELECT", "ORDER BY", "LIMIT"]
+    must_not_contain: []
+    generate_sql: true
+    expected_sql_keywords: ["SELECT", "customers", "ORDER BY", "LIMIT"]
+
+  - question: "What is the schema for season ticket renewals?"
+    category: "schema"
+    must_contain: ["season", "renewal"]
+    must_not_contain: []
+    generate_sql: false
